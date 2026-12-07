@@ -29,6 +29,7 @@ export default {
     ],
   },
   output: {
+    clean: true,
     path: path.resolve(__dirname, './build/electron'),
     filename: '[name].js',
     hashFunction: 'sha256',

@@ -84,6 +84,7 @@ export default {
       }
     : undefined,
   output: {
+    clean: true,
     path: path.resolve(__dirname, './build/renderer'),
     filename: 'js/[name].js',
     publicPath: './',
@@ -146,6 +147,7 @@ export default {
     }),
     new HtmlWebpackPlugin({
       template: './src/index.html',
+      favicon: './public/favicon.ico',
       inject: 'body',
     }),
     DEV && new ReactRefreshWebpackPlugin(),

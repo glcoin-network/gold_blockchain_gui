@@ -27,7 +27,7 @@ import { ServerStyleSheet, StyleSheetManager } from 'styled-components';
 // handle setupevents as quickly as possible
 import '../config/env';
 import packageJson from '../../package.json';
-import AppIcon from '../assets/img/gold64x64.png';
+import AppIcon from '../assets/img/gold_about.png';
 import About from '../components/about/About';
 import { i18n } from '../config/locales';
 import goldEnvironment, { goldInit } from '../util/goldEnvironment';
@@ -85,7 +85,7 @@ function renderAbout(): string {
   const sheet = new ServerStyleSheet();
   const about = ReactDOMServer.renderToStaticMarkup(
     <StyleSheetManager sheet={sheet.instance}>
-      <About packageJson={packageJson} versions={process.versions} version={app.getVersion()} />
+      <About iconUrl={appIcon.toDataURL()} packageJson={packageJson} versions={process.versions} version={app.getVersion()} />
     </StyleSheetManager>,
   );
 
@@ -105,10 +105,11 @@ function openAbout() {
   const aboutWindow = new BrowserWindow({
     width: 400,
     height: 460,
+    icon: appIcon,
     useContentSize: true,
     titleBarStyle: 'hiddenInset',
   });
-  aboutWindow.loadURL(`data:text/html;charset=utf-8,${about}`);
+  aboutWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(about)}`);
 
   aboutWindow.webContents.setWindowOpenHandler((details) => {
     shell.openExternal(details.url);

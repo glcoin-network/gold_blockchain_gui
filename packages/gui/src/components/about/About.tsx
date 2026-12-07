@@ -1,8 +1,6 @@
 import React from 'react';
 import styled, { createGlobalStyle } from 'styled-components';
 
-import icon from '../../assets/img/gold_circle.svg';
-
 const GlobalStyle = createGlobalStyle`
   body,
   html {
@@ -75,6 +73,7 @@ const Spacer = styled.div`
 const url = 'https://glcoin.net';
 
 type Props = {
+  iconUrl: string;
   version: string;
   packageJson: {
     productName: string;
@@ -87,6 +86,7 @@ type Props = {
 
 export default function About(props: Props) {
   const {
+    iconUrl,
     version,
     packageJson: { productName, description },
     versions,
@@ -106,7 +106,7 @@ export default function About(props: Props) {
         <GlobalStyle />
         <StyledLink href={url} target="_blank">
           <StyledLogoContainer>
-            <img src={icon} />
+            <img src={iconUrl} alt={`${productName} logo`} />
           </StyledLogoContainer>
 
           <StyledTitle>

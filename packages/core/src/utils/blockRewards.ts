@@ -32,17 +32,17 @@ export function calculateBaseFarmerReward(height: number): BigNumber {
       return MOJO_PER_GOLD.times(PREFARM).times(coefficient);
   }
   if (height < 3 * BLOCKS_PER_YEAR) {
-    return MOJO_PER_GOLD.times('2').times(coefficient);
-  }
-  if (height < 6 * BLOCKS_PER_YEAR) {
     return MOJO_PER_GOLD.times('1').times(coefficient);
   }
-  if (height < 9 * BLOCKS_PER_YEAR) {
+  if (height < 6 * BLOCKS_PER_YEAR) {
     return MOJO_PER_GOLD.times('0.5').times(coefficient);
   }
-  if (height < 12 * BLOCKS_PER_YEAR) {
+  if (height < 9 * BLOCKS_PER_YEAR) {
     return MOJO_PER_GOLD.times('0.25').times(coefficient);
   }
+  if (height < 12 * BLOCKS_PER_YEAR) {
+    return MOJO_PER_GOLD.times('0.125').times(coefficient);
+  }
 
-  return MOJO_PER_GOLD.times('0.125').times(coefficient);
+  return MOJO_PER_GOLD.times('0.0625').times(coefficient);
 }

@@ -18,19 +18,19 @@ function getBlockRewardByHeight(height: number) {
     return 21_000_000 * MOJO_PER_GOLD;
   }
   if (height < 3 * BLOCKS_PER_YEAR) {
-    return 2 * MOJO_PER_GOLD;
-  }
-  if (height < 6 * BLOCKS_PER_YEAR) {
     return 1 * MOJO_PER_GOLD;
   }
-  if (height < 9 * BLOCKS_PER_YEAR) {
+  if (height < 6 * BLOCKS_PER_YEAR) {
     return 0.5 * MOJO_PER_GOLD;
   }
-  if (height < 12 * BLOCKS_PER_YEAR) {
+  if (height < 9 * BLOCKS_PER_YEAR) {
     return 0.25 * MOJO_PER_GOLD;
   }
+  if (height < 12 * BLOCKS_PER_YEAR) {
+    return 0.125 * MOJO_PER_GOLD;
+  }
 
-  return 0.125 * MOJO_PER_GOLD;
+  return 0.0625 * MOJO_PER_GOLD;
 }
 
 export default React.memo(FarmingRewardsCards);
