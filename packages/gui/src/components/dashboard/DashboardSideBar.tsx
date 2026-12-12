@@ -4,6 +4,7 @@ import {
   FullNode as FullNodeIcon,
   Harvest as HarvestIcon,
   Plots as PlotsIcon,
+  Pooling as PoolingIcon,
   Tokens as TokensIcon,
   Settings as SettingsIcon,
   Contacts as AddressBookIcon,
@@ -92,6 +93,12 @@ export default function DashboardSideBar(props: DashboardSideBarProps) {
                 icon={HarvestIcon}
                 title={<Trans>Harvest</Trans>}
                 data-testid="DashboardSideBar-harvest"
+              />
+              <SideBarItem
+                to="/dashboard/pool"
+                icon={PoolingIcon}
+                title={<Trans>Pooling</Trans>}
+                data-testid="DashboardSideBar-pooling"
               />
               {/* }
             <SideBarItem

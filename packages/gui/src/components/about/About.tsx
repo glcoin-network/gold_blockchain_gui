@@ -36,7 +36,9 @@ const StyledLogoContainer = styled.div`
   margin: 0 auto;
 
   img {
+    width: 100%;
     height: 200px;
+    object-fit: contain;
     margin-bottom: 2rem;
   }
 `;
